@@ -1,6 +1,5 @@
 name: LootManager-1.8
 version: '$version'
-
-main: me.jordanfails.lootmanager.LootManager18
-api-version: '1.18'
-load: POSTWORLD
+main: me.jordanfails.lootmanager.LootTablePlugin
+depend:
+  - "unify-core"

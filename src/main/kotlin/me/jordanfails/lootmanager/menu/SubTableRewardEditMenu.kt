@@ -7,6 +7,8 @@ import me.jordanfails.lootmanager.utils.RewardUtils
 import me.jordanfails.unify.menu.Button
 import me.jordanfails.unify.menu.Button.Companion.playSuccess
 import me.jordanfails.unify.menu.Menu
+import me.jordanfails.unify.menu.menus.menus.ConfirmMenu
+import me.jordanfails.unify.utils.CC
 import me.jordanfails.unify.utils.ItemBuilder
 import me.jordanfails.unify.utils.prompt.InputPrompt
 import org.bukkit.Material
@@ -39,35 +41,51 @@ class SubTableRewardEditMenu(
             val abs = if (totalChance != 0.0) reward.chance / totalChance else 0.0
 
             return ItemBuilder(reward.getItemStack().clone())
-                .lore("")
-                .lore("&a&lRelative Chance")
-                .lore("&a${reward.chance}% &7(ABS: ${abs * 100}%)")
-                .lore("")
-                .lore("&b&lRarity")
-                .lore(reward.rarity.displayName)
-                .lore("")
-                .lore("&c&lMinimum Amount")
-                .lore("&c${reward.min}")
-                .lore("")
-                .lore("&6&lMaximum Amount")
-                .lore("&6${reward.max}")
-                .lore("")
-                .lore("&e&lCost Amount")
-                .lore("&e${reward.cost}")
-                .lore("")
-                .lore("&a&lCommand")
-                .lore("&a${reward.command}")
-                .lore("")
-                .lore("&7[&aLeft Click&7] Give item")
-                .lore("&7[&aRight Click&7] Edit reward")
-                .lore("&7[&aShift Left&7] Delete reward")
-                .lore("&7[&aShift Right&7] Edit rarity")
+                .lore(
+                    CC.translate(listOf(
+                        "",
+                        "&a&lRelative Chance",
+                        "&a${reward.chance}% &7(ABS:&f ${abs * 100}%)",
+                        "",
+                        "&b&lRarity",
+                        reward.rarity.displayName,
+                        "",
+                        "&c&lMinimum Amount",
+                        "&c${reward.min}",
+                        "",
+                        "&a&lMaximum Amount",
+                        "&c${reward.max}",
+                        "",
+                        "&e&lCost To Buy",
+                        "&e${reward.cost}",
+                        "",
+                        "&a&lCommand",
+                        reward.command.ifEmpty { "&cN/A" },
+                        "",
+                        "&d&lStock",
+                        "&d${reward.maxPulls} &7(Times Pulled: &f${reward.timesPulled}&7)",
+                        "   ${if(reward.maxPulls == -1) "&a&lInfinite Pulls" else "&7Pulls Remaining: &f${reward.maxPulls - reward.timesPulled}"}",
+                        "",
+                        "&aLeft-Click to give yourself the item",
+                        "&6Right-Click to edit item",
+                        "&eShift-Left-Click to delete reward",
+                        "&bShift-Right-Click to edit rarity",
+
+                    ))
+                )
                 .build()
         }
 
         override fun clicked(p: Player, slot: Int, clickType: ClickType, view: InventoryView) {
             when (clickType) {
-                ClickType.SHIFT_LEFT -> RewardConfirmMenu(subTable, reward).open(p)
+                ClickType.SHIFT_LEFT -> ConfirmMenu("Confirm Item Deletion", mutableListOf(), true) { confirm ->
+                    if(confirm) {
+                        subTable.removeReward(reward)
+                        SubTableRewardEditMenu(subTable).open(p)
+                    }else{
+                        SubTableRewardEditMenu(subTable).open(p)
+                    }
+                }.open(p)
                 ClickType.SHIFT_RIGHT -> RarityMenu(subTable, reward).open(p)
                 ClickType.LEFT -> p.inventory.addItem(reward.getItemStack())
                 ClickType.RIGHT -> openEditPrompt(p, reward)

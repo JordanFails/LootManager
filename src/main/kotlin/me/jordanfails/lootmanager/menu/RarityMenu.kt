@@ -1,6 +1,5 @@
 package me.jordanfails.lootmanager.menu
 
-import me.jordanfails.lootmanager.LootTableHandler
 import me.jordanfails.lootmanager.LootTablePlugin
 import me.jordanfails.lootmanager.struct.Rarity
 import me.jordanfails.lootmanager.struct.Reward
@@ -9,7 +8,6 @@ import me.jordanfails.unify.menu.Button
 import me.jordanfails.unify.menu.Menu
 import me.jordanfails.unify.utils.ItemBuilder
 import me.jordanfails.unify.utils.PlayerUtils
-import me.jordanfails.unify.utils.sendMessage
 import org.bukkit.Material
 import org.bukkit.Sound
 import org.bukkit.entity.Player

@@ -8,7 +8,7 @@ enum class LootTableCategory(val internalName: String, val display: String) {
     ROLL("Roll", "&6&lRoll"),
     EVENT("Events", "&b&lServer Events"),
     SHOP("Shops", "&a&lShops"),
-    QUESTS("Scrolls", "&d&lQuests"),
+    QUESTS("Scrolls", "&d&lChronicle"),
     DEFAULT("Default", "&c&lDefault");
 
     companion object {

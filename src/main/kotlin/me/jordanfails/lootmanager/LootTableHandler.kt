@@ -7,10 +7,11 @@ import com.fasterxml.jackson.databind.SerializationFeature
 import com.fasterxml.jackson.databind.introspect.VisibilityChecker
 import me.jordanfails.lootmanager.struct.LootTable
 import me.jordanfails.lootmanager.struct.SubLootTable
-import me.jordanfails.lootmanager.utils.FileUtils
 import org.bukkit.Material
 import java.io.File
 import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.util.concurrent.CopyOnWriteArrayList
 
 class LootTableHandler(
@@ -42,7 +43,7 @@ class LootTableHandler(
 
     fun loadFromDisk(internalName: String, display: Material): Boolean {
         val file = File(path, "$internalName.json")
-        if (!file.exists()) return false
+        if (!file.exists() || file.length() == 0L) return false
         return try {
             val table = mapper.readValue(file, LootTable::class.java)
             table.name = internalName
@@ -69,8 +70,14 @@ class LootTableHandler(
     fun saveToDisk(internalName: String) {
         val table = findLootTable(internalName) ?: return
         val file = File(path, "$internalName.json")
-        if (file.exists()) FileUtils.truncateFile(file)
-        mapper.writeValue(file, table)
+        val tempFile = File(path, "$internalName.json.tmp")
+        mapper.writeValue(tempFile, table)
+        Files.move(
+            tempFile.toPath(),
+            file.toPath(),
+            StandardCopyOption.REPLACE_EXISTING,
+            StandardCopyOption.ATOMIC_MOVE
+        )
         tables.remove(table)
     }
 

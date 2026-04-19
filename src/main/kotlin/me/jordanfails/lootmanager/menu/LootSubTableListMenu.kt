@@ -50,7 +50,7 @@ class LootSubTableListMenu(
 
                     if(clickType == ClickType.SHIFT_LEFT) {
                         player.closeInventory()
-                        SubTableOptionMenu(table, it)
+                        SubTableOptionMenu(table, it).open(player)
                         player.sendMessage(LootTablePlugin.instance.prefix("You are now editing this sub-table options."))
                         PlayerUtils.playSound(player, Sound.LEVEL_UP, 0.75F)
                         return
@@ -68,11 +68,17 @@ class LootSubTableListMenu(
                     }
                 }
             }
+        }
 
-            buttons[49] = BackButton("Loot Table List") { p ->
-                p.sendMessage(LootTablePlugin.instance.prefix("Returning to loot table list."))
-                PlayerUtils.playSound(p, Sound.LEVEL_UP, 0.75F)
-            }
+        return buttons
+    }
+
+    override fun getGlobalButtons(player: Player): Map<Int, Button>? {
+        val buttons = mutableMapOf<Int, Button>()
+        buttons[49] = BackButton("Loot Table List") { p ->
+            p.sendMessage(LootTablePlugin.instance.prefix("&eReturning to loot table list..."))
+
+            PlayerUtils.playSound(p, Sound.LEVEL_UP, 0.75F)
         }
 
         return buttons
