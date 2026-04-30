@@ -10,3 +10,5 @@ fun ItemStack.getBetterDisplayName(): String {
         this.itemMeta.displayName
     }
 }
+
+fun Boolean.toggle(): Boolean = !this

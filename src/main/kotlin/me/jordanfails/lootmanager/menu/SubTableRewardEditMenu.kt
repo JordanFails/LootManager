@@ -4,6 +4,7 @@ import me.jordanfails.lootmanager.LootTablePlugin
 import me.jordanfails.lootmanager.struct.Reward
 import me.jordanfails.lootmanager.struct.SubLootTable
 import me.jordanfails.lootmanager.utils.RewardUtils
+import me.jordanfails.lootmanager.utils.toggle
 import me.jordanfails.unify.menu.Button
 import me.jordanfails.unify.menu.Button.Companion.playSuccess
 import me.jordanfails.unify.menu.Menu
@@ -95,7 +96,7 @@ class SubTableRewardEditMenu(
     }
 
     private fun openEditPrompt(player: Player, reward: Reward) {
-        val actions = "setchance | setminamount | setmaxamount | setcost | setcommand | setmaxpulls"
+        val actions = "setchance | setminamount | setmaxamount | setcost | setcommand | setmaxpulls | toggleviewchance"
         InputPrompt()
             .withText(LootTablePlugin.instance.prefix("Type an action + value (e.g. &fsetchance 50.0&7)\n&7Actions: $actions"))
             .acceptInput { input ->
@@ -131,6 +132,11 @@ class SubTableRewardEditMenu(
 
                     "setcommand" -> {
                         reward.command = words.drop(1).joinToString(" ")
+                        complete(player)
+                    }
+
+                    "toggleviewchance" -> {
+                        reward.showChance = reward.showChance!!.toggle()
                         complete(player)
                     }
 
@@ -172,7 +178,7 @@ class SubTableRewardEditMenu(
     }
 
     private fun complete(player: Player) {
-        player.sendMessage(LootTablePlugin.instance.prefix("Action completed."))
+        player.sendMessage(LootTablePlugin.instance.prefix("&aAction completed."))
         playSuccess(player)
         open(player)
     }

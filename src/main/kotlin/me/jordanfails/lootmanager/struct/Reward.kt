@@ -17,7 +17,8 @@ data class Reward(
     var maxPulls: Int = -1,
     var timesPulled: Int = 0,
     var command: String = "",
-    var data: RewardData = RewardData(RewardDataType.NONE)
+    var data: RewardData = RewardData(RewardDataType.NONE),
+    var showChance: Boolean? = true
 ) {
     @JsonIgnore
     private var itemStack: ItemStack? = null
